@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anjula Ananda – Hardware Design & Embedded Systems Engineer</title>
+<meta name="description" content="Portfolio of Anjula Ananda: multilayer and rigid-flex PCB design, high-speed interfaces, and embedded firmware.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mask:#0e3b2c;      /* solder mask */
+  --mask-deep:#0a2c21;
+  --silk:#eef1e6;      /* silkscreen */
+  --gold:#d4ae52;      /* ENIG finish */
+  --copper:#c47a3d;
+  --muted:#a9bdb1;
+  --line:rgba(238,241,230,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mask-deep);color:var(--silk);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;line-height:1.1;margin:0}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px;flex-wrap:wrap}
+nav strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav a{color:var(--silk);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--gold)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:56px 0 80px}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4rem);font-weight:700;letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:52ch;margin:22px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:4px;text-decoration:none;font-weight:500;border:1px solid var(--gold)}
+.btn.main{background:var(--gold);color:var(--mask-deep)}
+.btn.alt{color:var(--gold)}
+.btn:hover{filter:brightness(1.1)}
+
+/* stackup */
+.stack{background:var(--mask);border:1px solid var(--line);border-radius:6px;padding:22px}
+.stack ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.stack li{display:flex;align-items:center;gap:12px;font-size:.8rem;color:var(--muted)}
+.stack li span.n{width:34px;text-align:right}
+.stack li i{display:block;flex:1;height:9px;border-radius:2px;background:var(--copper);transform-origin:left;animation:draw .5s ease-out both}
+.stack li.core{height:14px}
+.stack li.core i{background:#1b5a44;height:100%;border-radius:0;animation:none}
+.stack li.sig i{background:var(--gold)}
+.stack figcaption{margin-top:14px;font-size:.85rem;color:var(--muted)}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:10px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 40px}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;padding:34px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0}
+.proj h3{font-size:1.5rem;margin-bottom:10px}
+.proj p{margin:0 0 12px}
+.proj ul{margin:0 0 14px;padding-left:1.1em;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:.82rem;padding:3px 10px;border:1px solid var(--line);border-radius:99px;color:var(--silk)}
+.parts{display:grid;gap:14px;margin-top:6px}
+.part{border-left:3px solid var(--copper);padding-left:14px}
+.part b{font-family:"Bricolage Grotesque",sans-serif;font-weight:500;display:block}
+.part p{margin:2px 0 0;color:var(--muted);font-size:.98rem}
+
+/* image slots */
+figure.shot{margin:0;aspect-ratio:4/3;background:var(--mask);border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative}
+figure.shot img{width:100%;height:100%;object-fit:cover;display:block}
+figure.shot.empty{border-style:dashed}
+figure.shot.empty img{display:none}
+figure.shot.empty::after{content:attr(data-hint);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:.9rem}
+
+.group{padding:34px 0;border-top:1px solid var(--line)}
+.group:first-of-type{border-top:0}
+.group h3{font-size:1.4rem;margin-bottom:6px}
+.group>p{margin:0 0 18px;color:var(--muted);max-width:62ch}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.gal button{all:unset;cursor:zoom-in;display:block;background:var(--mask);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.gal button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gal button:hover{border-color:var(--gold)}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:var(--mask-deep)}
+.gal span{display:block;padding:8px 12px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+dialog{border:1px solid var(--line);background:var(--mask-deep);color:var(--silk);padding:16px;border-radius:8px;max-width:min(94vw,1100px)}
+dialog::backdrop{background:rgba(5,20,15,.85)}
+dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto;background:#fff}
+dialog p{margin:12px 0 0;color:var(--muted)}
+dialog button{float:right;margin-bottom:10px;background:none;color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:6px 14px;font:inherit;cursor:pointer}
+.note{background:var(--mask);border-left:3px solid var(--gold);padding:16px 20px;border-radius:0 6px 6px 0;color:var(--muted);max-width:70ch}
+
+/* skills + contact */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.skills h3{font-size:1.05rem;margin-bottom:8px;color:var(--gold)}
+.skills p{margin:0;color:var(--muted);font-size:.98rem}
+.contact a{font-size:1.2rem}
+footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media (max-width:820px){
+  .hero,.proj{grid-template-columns:1fr}
+  .hero{padding-top:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .stack li i{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <strong>Anjula Ananda</strong>
+    <ul>
+      <li><a href="#hardware">Hardware</a></li>
+      <li><a href="#rigidflex">Rigid-flex</a></li>
+      <li><a href="#iot">IoT products</a></li>
+      <li><a href="#academic">Academic</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Multilayer and rigid-flex boards, from schematic to manufacturing release.</h1>
+      <p>I’m a hardware design and embedded systems engineer in Sri Lanka. I design high-speed boards in Siemens Xpedition and Altium Designer, and write the ESP-IDF, FreeRTOS and Zephyr firmware that brings them up. Open to international and remote work.</p>
+      <div class="btns">
+        <a class="btn main" href="#hardware">See my hardware work</a>
+        <a class="btn alt" href="assets/Anjula_Ananda_CV.pdf">Download CV</a>
+      </div>
+    </div>
+    <figure class="stack" aria-label="Illustrative 10-layer stackup">
+      <ol id="stackup"></ol>
+      <figcaption>Illustrative 10-layer stackup: gold is signal, copper is plane.</figcaption>
+    </figure>
+  </header>
+</div>
+
+<section id="hardware">
+  <div class="wrap">
+    <h2>Hardware designs</h2>
+    <p class="lead">Board-level work from my role at Thakshana Technologies, a software-defined radio (SDR) programme.</p>
+    <p class="note" style="margin-bottom:24px">Images in this section are representative: stackup diagrams, cropped routing studies and 3D renders with no identifying details. The real product boards are not shown.</p>
+    <div id="hw"></div>
+  </div>
+</section>
+
+<section id="rigidflex">
+  <div class="wrap">
+    <h2>Rigid-flex gallery</h2>
+    <p class="lead">Rigid-flex boards I designed for the front-panel interfaces. Each group shows the PCB layout and the 3D model. Select an image to enlarge it.</p>
+    <div id="rf"></div>
+  </div>
+</section>
+
+<section id="iot">
+  <div class="wrap">
+    <h2>IoT products</h2>
+    <p class="lead">Two products I worked on for Flumena GmbH, each covering the PCB and the firmware.</p>
+    <div id="iotlist"></div>
+  </div>
+</section>
+
+<section id="academic">
+  <div class="wrap">
+    <h2>Academic projects</h2>
+    <p class="lead">Final-year and semester projects from my BSc (Hons) in Electrical and Electronic Engineering at the University of Peradeniya.</p>
+    <div id="acad"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills" style="margin-top:28px">
+      <div><h3>PCB design</h3><p>Schematic capture, multilayer and rigid-flex layout, stackup design, controlled impedance, differential pairs, length matching, BGA fan-out (0.5 mm pitch), BOM review, manufacturing files.</p></div>
+      <div><h3>High-speed interfaces</h3><p>DDR4, PCIe, Gigabit Ethernet, USB 3.0, LVDS, HDMI.</p></div>
+      <div><h3>EDA tools</h3><p>Siemens Xpedition, Altium Designer, KiCad, EasyEDA, Cadence Allegro (design migration).</p></div>
+      <div><h3>Embedded</h3><p>ESP-IDF, FreeRTOS, Nordic SDK, Zephyr, ESP32, nRF52, ATmega328P. SPI, I2C, UART, BLE, Wi-Fi, Modbus. C, Python, MATLAB, Lua.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <h2>Contact</h2>
+    <p class="lead">Available for hardware design and embedded roles, including remote.</p>
+    <p><a href="mailto:anjula2001ananda@gmail.com">anjula2001ananda@gmail.com</a></p>
+    <p>+94 76 740 9724 · <a href="https://github.com/YOUR-USERNAME">GitHub</a> · <a href="https://www.linkedin.com/in/YOUR-PROFILE">LinkedIn</a></p>
+  </div>
+</section>
+
+<dialog id="lb" aria-label="Enlarged image"><button type="button" id="lbclose">Close</button><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+
+<footer><div class="wrap">© 2026 Anjula Ananda</div></footer>
+
+<script>
+/* ---------- EDIT YOUR PROJECTS HERE ----------
+   img: file inside the assets/ folder. If the file is missing, a dashed placeholder is shown.
+   links: optional [{t:"Code on GitHub", u:"https://..."}]                                  */
+const hardware = [
+  {
+    title:"10-layer carrier board for an Intel SoM",
+    img:"assets/carrier-10layer.jpg", hint:"Add: 3D render or cropped layout of the 10-layer carrier board",
+    text:"A carrier board that hosts an Intel System-on-Module and connects the SDR main boards to the front-panel interfaces through eight rigid-flex PCBs.",
+    points:["Gigabit Ethernet, HDMI, LVDS display and audio, USB 3.0","M.2 Key M and Key E connectors, GPIO extender, NFC and UWB modules","Power management and a housekeeping microcontroller","Stackup definition, controlled-impedance routing, differential pairs and length matching"],
+    tags:["Xpedition","High-speed","Controlled impedance"]
+  },
+  {
+    title:"Rigid-flex boards",
+    img:"assets/rf-usb-3d-1.png", hint:"Add: 3D view of a rigid-flex board",
+    links:[{t:"See all rigid-flex layouts and 3D renders", u:"#rigidflex"}],
+    text:"4- and 5-layer rigid-flex PCBs that connect the front-panel user buttons to the internal SDR boards while meeting the system’s mechanical requirements.",
+    points:["Layer stackups for rigid and flex regions","Fit to mechanical constraints of the enclosure"],
+    tags:["Rigid-flex","Stackup design","Mechanical fit"]
+  },
+  {
+    title:"14-layer SDR board: maintenance and migration",
+    img:"assets/sdr-14layer.jpg", hint:"Add: stackup diagram (no identifying details)",
+    text:"I maintain and update a 14-layer design based on the Xilinx Zynq UltraScale+ MPSoC, and migrated it from Cadence Allegro to Siemens Xpedition.",
+    points:["Schematic and layout updates","Allegro to Xpedition migration","Manufacturing-file generation"],
+    tags:["Zynq UltraScale+","Design migration","Release"]
+  },
+  {
+    title:"Always-on security board",
+    img:"assets/lpc55-security.jpg", hint:"Add: BGA fan-out close-up or block diagram",
+    text:"A security board built around the LPC55S69JEV98 in a 0.5 mm-pitch BGA package. It interfaces with one of the SDR main boards.",
+    points:["0.5 mm-pitch BGA fan-out","Always-on operation alongside the SDR main board"],
+    tags:["LPC55S69","BGA","Security"]
+  },
+  {
+    title:"VITA 46 adapter boards",
+    img:"assets/vita46-adapter.jpg", hint:"Add: photo or render of a VITA 46 adapter board",
+    text:"Adapter boards with VITA 46 connectors that make it easier to test and debug the SDR main boards.",
+    points:["Breakout for bring-up and debugging"],
+    tags:["VITA 46","Test fixtures","Debug"]
+  }
+];
+
+const iot = [
+  {
+    title:"ESP32-S3 IoT device",
+    img:"assets/esp32s3.jpg", hint:"Add: photo of the ESP32-S3 board",
+    text:"An ESP32-S3-based IoT product for Flumena GmbH, designed and brought up end to end.",
+    parts:[
+      {h:"PCB design", t:"Schematic, layout and hardware validation in EasyEDA."},
+      {h:"Firmware", t:"ESP-IDF with FreeRTOS: bug fixing, feature integration, real-time optimisation, and Wi-Fi, BLE, SPI, I2C and UART work."}
+    ],
+    tags:["ESP32-S3","EasyEDA","ESP-IDF","FreeRTOS"]
+  },
+  {
+    title:"nRF52832 asset-tracking device",
+    img:"assets/nrf52832.jpg", hint:"Add: photo of the nRF52832 tracker",
+    text:"An nRF52832-based tracking device for Flumena GmbH.",
+    parts:[
+      {h:"PCB design", t:"Schematic, layout and hardware validation in EasyEDA."},
+      {h:"Firmware", t:"Nordic nRF SDK with Zephyr RTOS: protocol implementation, BLE connectivity and feature integration."}
+    ],
+    tags:["nRF52832","Zephyr","BLE","EasyEDA"]
+  }
+];
+
+const academic = [
+  {
+    title:"RFID-based 3D localisation and smart warehouse tracking",
+    img:"assets/rfid-final-year.jpg", hint:"Add: system diagram or SAR heatmap",
+    text:"Final-year project offered by Zone24x7 (Nov 2024 – Aug 2025). A system for real-time pallet localisation and 3D tag tracking in warehouses.",
+    points:["Hyperbolic and SAR-based algorithms in Python for 2D/3D tag-position estimation","CUDA GPU parallelisation to cut heatmap-generation time","Inverse-SAR for robot trajectories, with IMU positioning and Kalman filtering"],
+    tags:["Python","CUDA","SAR","Kalman filter"]
+  },
+  {
+    title:"Dynamic positioning spoon for Parkinson’s patients",
+    img:"assets/spoon.jpg", hint:"Add: photo of the spoon prototype",
+    text:"A three-degree-of-freedom self-stabilising spoon prototype that helps compensate for hand tremors (Nov 2023 – Jul 2024).",
+    points:["Firmware, PCB design, sensor integration, actuator control","PID control and Kalman filtering","Flutter app with Firebase, and a Random Forest model that predicts disease stage from tremor patterns"],
+    tags:["PID","Kalman filter","Flutter","Machine learning"]
+  },
+  {
+    title:"RTL design for a second-order differential equation",
+    img:"assets/rtl.jpg", hint:"Add: datapath diagram or waveform screenshot",
+    text:"A semester project (Jan 2024): an RTL datapath and controller built from a control/data-flow model.",
+    points:["Resource allocation and scheduling optimised under latency constraints"],
+    tags:["RTL","FPGA","Scheduling"]
+  }
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const L="Layout", R="3D model", S="Layer stackup", Z="Impedance targets";
+const rf = [
+  {t:"USB flex boards", d:"Left and right USB flex boards.", i:[["usb-layout-1",L],["usb-layout-2",L],["usb-3d-1",R],["usb-3d-2",R]]},
+  {t:"Audio flex boards", d:"Left and right audio flex boards.", i:[["audio-layout-1",L],["audio-layout-2",L],["audio-3d-1",R],["audio-3d-2",R]]},
+  {t:"Knob flex board", d:"A flex board that connects a front-panel knob.", i:[["knob-layout",L],["knob-3d",R]]},
+  {t:"FPU to MBU flex board", d:"Layer 2 carries the main signals. The stackup and impedance targets for the flex area are shown with the layout.", i:[["fpu-mbu-layout",L],["fpu-mbu-3d",R],["stackup-18layer",S],["impedance-fpu-mbu",Z]]},
+  {t:"Ethernet flex boards", d:"Rear (ETH_R) and front (ETH_Front) Ethernet flex boards.", i:[["eth-r-layout",L],["eth-r-3d",R],["eth-front-layout",L],["eth-front-3d",R]]},
+  {t:"HDMI flex board", d:"HDMI flex board with the stackup and impedance targets used for the Ethernet and HDMI flex boards.", i:[["hdmi-layout",L],["hdmi-3d",R],["stackup-21layer",S],["impedance-eth-hdmi",Z]]},
+  {t:"Test adapter boards", d:"Adapter boards for testing the Ethernet, USB, FPU-to-MBU and HDMI interfaces.", i:[["ta-eth-layout","Ethernet adapter, layout"],["ta-eth-3d","Ethernet adapter, 3D model"],["ta-usb-layout","USB adapter, layout"],["ta-usb-3d","USB adapter, 3D model"],["ta-fpu-layout","FPU-to-MBU adapter, layout"],["ta-fpu-3d","FPU-to-MBU adapter, 3D model"],["ta-hdmi-layout","HDMI adapter, layout"],["ta-hdmi-3d","HDMI adapter, 3D model"]]}
+];
+document.getElementById("rf").innerHTML = rf.map(g=>`<div class="group"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><div class="gal">${g.i.map(([f,c])=>`<button type="button" data-src="assets/rf-${f}.png" data-cap="${esc(g.t)}: ${esc(c)}"><img src="assets/rf-${f}.png" alt="${esc(g.t)}: ${esc(c)}" loading="lazy"><span>${esc(c)}</span></button>`).join("")}</div></div>`).join("");
+
+const lb=document.getElementById("lb");
+document.getElementById("rf").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-src]"); if(!b) return;
+  document.getElementById("lbimg").src=b.dataset.src;
+  document.getElementById("lbimg").alt=b.dataset.cap;
+  document.getElementById("lbcap").textContent=b.dataset.cap;
+  lb.showModal();
+});
+document.getElementById("lbclose").addEventListener("click",()=>lb.close());
+lb.addEventListener("click",e=>{ if(e.target===lb) lb.close(); });
+
+/* ---------- rendering ---------- */
+
+function project(p){
+  const pts = p.points ? `<ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  const parts = p.parts ? `<div class="parts">${p.parts.map(x=>`<div class="part"><b>${esc(x.h)}</b><p>${esc(x.t)}</p></div>`).join("")}</div>` : "";
+  const links = (p.links||[]).map(l=>`<a href="${esc(l.u)}">${esc(l.t)}</a>`).join(" · ");
+  return `<article class="proj">
+    <figure class="shot" data-hint="${esc(p.hint)}"><img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy"></figure>
+    <div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.text)}</p>${pts}${parts}
+      <ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+      ${links ? `<p style="margin-top:12px">${links}</p>` : ""}
+    </div>
+  </article>`;
+}
+function render(id, list){ document.getElementById(id).innerHTML = list.map(project).join(""); }
+render("hw", hardware); render("iotlist", iot); render("acad", academic);
+
+document.querySelectorAll("figure.shot img").forEach(img=>{
+  const mark = () => img.parentElement.classList.add("empty");
+  img.addEventListener("error", mark);
+  if (img.complete && img.naturalWidth === 0) mark();
+});
+
+/* hero stackup: 10 copper layers separated by dielectric */
+(function(){
+  const kinds = ["sig","pl","sig","pl","pl","pl","pl","sig","pl","sig"];
+  const ol = document.getElementById("stackup");
+  let html = "";
+  kinds.forEach((k,i)=>{
+    html += `<li class="${k}"><span class="n">L${i+1}</span><i style="animation-delay:${i*90}ms"></i></li>`;
+    if (i < kinds.length-1) html += `<li class="core" aria-hidden="true"><span class="n"></span><i></i></li>`;
+  });
+  ol.innerHTML = html;
+})();
+</script>
+</body>
+</html>
