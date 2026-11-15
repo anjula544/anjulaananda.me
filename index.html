@@ -70,6 +70,14 @@ section>.wrap>h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:10px}
 .part{border-left:3px solid var(--copper);padding-left:14px}
 .part b{font-family:"Bricolage Grotesque",sans-serif;font-weight:500;display:block}
 .part p{margin:2px 0 0;color:var(--muted);font-size:.98rem}
+.workflow{grid-column:1/-1;margin:8px 0 0;padding:22px;background:var(--mask);border:1px solid var(--line);border-radius:6px}
+.workflow h4{font:500 1.05rem "Bricolage Grotesque",sans-serif;color:var(--gold);margin:0 0 14px}
+.workflow ol{counter-reset:step;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.workflow li{counter-increment:step;position:relative;min-width:0;padding:48px 14px 14px;background:var(--mask-deep);border:1px solid var(--line);border-radius:5px}
+.workflow li::before{content:counter(step);position:absolute;left:14px;top:12px;width:25px;height:25px;display:grid;place-items:center;background:var(--gold);border-radius:50%;color:var(--mask-deep);font-size:.8rem;font-weight:500}
+.workflow li:not(:last-child)::after{content:"";position:absolute;z-index:1;right:-20px;top:23px;width:15px;height:1px;background:var(--gold)}
+.workflow li b{font:500 .96rem "Bricolage Grotesque",sans-serif}
+.workflow li p{margin:5px 0 0;color:var(--muted);font-size:.88rem;line-height:1.5}
 
 /* image slots */
 figure.shot{margin:0;aspect-ratio:4/3;background:var(--mask);border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative}
@@ -106,6 +114,8 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
   .hero,.proj{grid-template-columns:1fr}
   .hero{padding-top:24px}
 }
+@media (max-width:900px){.workflow ol{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow li::after{display:none}}
+@media (max-width:520px){.workflow ol{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){
   .stack li i{animation:none}
   html{scroll-behavior:auto}
@@ -127,8 +137,8 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
 
   <header class="hero">
     <div>
-      <h1>Multilayer and rigid-flex boards, from schematic to manufacturing release.</h1>
-      <p>I’m a hardware design and embedded systems engineer in Sri Lanka. I design high-speed boards in Siemens Xpedition and Altium Designer, and write the ESP-IDF, FreeRTOS and Zephyr firmware that brings them up. Open to international and remote work.</p>
+      <h1>Embedded systems engineer</h1>
+      <p>I’m a hardware design and embedded systems engineer in Sri Lanka. I design high-speed boards in Siemens Xpedition , Altium Designer and kicad, and write the ESP-IDF, FreeRTOS and Zephyr firmware that brings them up. Open to international and remote work.</p>
       <div class="btns">
         <a class="btn main" href="#hardware">See my hardware work</a>
         <a class="btn alt" href="assets/Anjula_Ananda_CV.pdf">Download CV</a>
@@ -144,7 +154,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
 <section id="hardware">
   <div class="wrap">
     <h2>Hardware designs</h2>
-    <p class="lead">Board-level work from my role at Thakshana Technologies, a software-defined radio (SDR) programme.</p>
+    <p class="lead">Hardware design and development for Thakshana Technologies’ software-defined radio (SDR) programme, spanning board migration, new hardware revisions, high-speed interfaces and rigid-flex PCBs.</p>
     <p class="note" style="margin-bottom:24px">Images in this section are representative: stackup diagrams, cropped routing studies and 3D renders with no identifying details. The real product boards are not shown.</p>
     <div id="hw"></div>
   </div>
@@ -212,25 +222,47 @@ const hardware = [
     tags:["Xpedition","High-speed","Controlled impedance"]
   },
   {
-    title:"Rigid-flex boards",
+    title:"Multilayer rigid-flex interface boards",
     img:"assets/rf-usb-3d-1.png", hint:"Add: 3D view of a rigid-flex board",
     links:[{t:"See all rigid-flex layouts and 3D renders", u:"#rigidflex"}],
-    text:"4- and 5-layer rigid-flex PCBs that connect the front-panel user buttons to the internal SDR boards while meeting the system’s mechanical requirements.",
-    points:["Layer stackups for rigid and flex regions","Fit to mechanical constraints of the enclosure"],
+    text:"Four- and five-layer rigid-flex boards connecting the FPU front-panel interfaces to the Comm Board. The designs covered Ethernet, HDMI, display, control knob, audio and USB interfaces.",
+    points:["Used FreeCAD enclosure models to define board outlines, bend regions and mechanical clearances","Optimised irregular shapes and routing around mounting holes and nearby components","Defined rigid and flex stackups to manufacturer specifications"],
     tags:["Rigid-flex","Stackup design","Mechanical fit"]
   },
   {
     title:"14-layer SDR board: maintenance and migration",
-    img:"assets/sdr-14layer.jpg", hint:"Add: stackup diagram (no identifying details)",
-    text:"I maintain and update a 14-layer design based on the Xilinx Zynq UltraScale+ MPSoC, and migrated it from Cadence Allegro to Siemens Xpedition.",
-    points:["Schematic and layout updates","Allegro to Xpedition migration","Manufacturing-file generation"],
+    img:"assets/stackup_14.png", hint:"14-layer board stackup",
+    gallery:[
+      {img:"assets/stackup_14.png", caption:"14-layer stackup"},
+      {img:"assets/DDR_routing.png", caption:"DDR routing"}
+    ],
+    text:"Migrated the one SDR board from OrCAD and Cadstar through Altium Designer into Siemens Xpedition, then maintained the design and developed Revision 3 around the Zynq UltraScale+ MPSoC.",
+    points:["Rebuilt component libraries and migration constraints; recreated stackup, routing rules and design constraints","Compared the migrated PCB against the original Gerbers and synchronized schematic and layout","Updated the clock architecture with an LMK clock distributor and added sine-wave and LVCMOS FPGA clock inputs","Replaced the Ethernet PHY with LAN8840 for PTP and SyncE, updated VITA connector assignments and added a PNT interface","Worked on dense 900-pin BGA routing across DDR4, Ethernet and USB; supported FPGA UART and clock pin assignments in AMD Vivado"],
+    workflow:[
+      {h:"Port the design",t:"Transfer the OrCAD schematic and Cadstar PCB layout through Altium Designer into Xpedition, using a common central library."},
+      {h:"Verify schematic and library",t:"Add unconnected symbols, update reference designators, link the correct libraries to parts, and correct symbol and footprint assignments."},
+      {h:"Synchronize the design",t:"Complete forward annotation and check synchronization so schematic, PCB layout, symbols and managed blocks have no pending changes."},
+      {h:"Update the 14-layer layout",t:"Add the layer stack and stacked vias, update polygons, add missing vias, route remaining nets, resolve hazards, apply required design rules and run DRC."},
+      {h:"Check release outputs",t:"Compare the Gerbers and verify the bill of materials before manufacturing release."}
+    ],
     tags:["Zynq UltraScale+","Design migration","Release"]
+  },
+  {
+    title:"Common Board Revision 3: schematic and PCB development",
+    img:"assets/comm-board-rev3.jpg", hint:"Add: Common Board Revision 3 render or layout image",
+    text:"Developed Revision 3 from the existing Common Board design following its migration to Siemens Xpedition, updating the schematic and supporting PCB development.",
+    points:["Redesigned the power architecture with reverse-polarity and hot-swap protection, filtering and current monitoring; updated DC/DC converters for the revised power budget","Added an M.2 connector for Wi-Fi and AI modules, a housekeeping IC, GPIO multiplexing and display routing for a custom display","Added an audio codec while preserving support for existing codecs","Collaborated on PCB layout and worked with Ethernet, SerDes, LVDS, USB 3.0 and PCIe interfaces"],
+    tags:["Xpedition","Power design","M.2","High-speed interfaces"]
   },
   {
     title:"Always-on security board",
     img:"assets/lpc55-security.jpg", hint:"Add: BGA fan-out close-up or block diagram",
-    text:"A security board built around the LPC55S69JEV98 in a 0.5 mm-pitch BGA package. It interfaces with one of the SDR main boards.",
-    points:["0.5 mm-pitch BGA fan-out","Always-on operation alongside the SDR main board"],
+    gallery:[
+      {img:"assets/AOM_Front.png", caption:"Always-on security board — front view"},
+      {img:"assets/AOM_side.png", caption:"Always-on security board — side view"}
+    ],
+    text:"Designed a six-layer AOM security module around the NXP LPC55S69, with a 0.5 mm-pitch BGA and blind vias for dense routing. The board fits between the one of the SDR board Rev. 2 PCB and its heatsink.",
+    points:["Developed the schematic and PCB layout within the available mechanical space","Included 12 V power-rail monitoring, low-power mode control and tamper monitoring","Added optical and thermal sensor interfaces"],
     tags:["LPC55S69","BGA","Security"]
   },
   {
@@ -318,15 +350,18 @@ lb.addEventListener("click",e=>{ if(e.target===lb) lb.close(); });
 function project(p){
   const pts = p.points ? `<ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "";
   const parts = p.parts ? `<div class="parts">${p.parts.map(x=>`<div class="part"><b>${esc(x.h)}</b><p>${esc(x.t)}</p></div>`).join("")}</div>` : "";
+  const gallery = p.gallery ? `<div class="gal">${p.gallery.map(x=>`<figure class="shot"><img src="${esc(x.img)}" alt="${esc(x.caption)}" loading="lazy"><figcaption>${esc(x.caption)}</figcaption></figure>`).join("")}</div>` : "";
+  const workflow = p.workflow ? `<div class="workflow"><h4>Migration workflow</h4><ol>${p.workflow.map(x=>`<li><b>${esc(x.h)}</b><p>${esc(x.t)}</p></li>`).join("")}</ol></div>` : "";
   const links = (p.links||[]).map(l=>`<a href="${esc(l.u)}">${esc(l.t)}</a>`).join(" · ");
   return `<article class="proj">
-    <figure class="shot" data-hint="${esc(p.hint)}"><img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy"></figure>
+    ${gallery || `<figure class="shot" data-hint="${esc(p.hint)}"><img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy"></figure>`}
     <div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.text)}</p>${pts}${parts}
       <ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
       ${links ? `<p style="margin-top:12px">${links}</p>` : ""}
     </div>
+    ${workflow}
   </article>`;
 }
 function render(id, list){ document.getElementById(id).innerHTML = list.map(project).join(""); }
