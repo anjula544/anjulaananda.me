@@ -58,7 +58,7 @@ nav a:hover{color:var(--gold)}
 /* sections */
 section{padding:64px 0;border-top:1px solid var(--line)}
 section>.wrap>h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:10px}
-.lead{color:var(--muted);max-width:60ch;margin:0 0 40px}
+.lead{color:var(--muted);max-width:none;margin:0 0 40px}
 .proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;padding:34px 0;border-top:1px solid var(--line)}
 .proj.no-image>div{grid-column:1/-1}
 .proj.workflow-project{grid-template-columns:minmax(0,1fr)}
@@ -93,7 +93,7 @@ figure.shot.empty::after{content:attr(data-hint);position:absolute;inset:0;displ
 .group{padding:34px 0;border-top:1px solid var(--line)}
 .group:first-of-type{border-top:0}
 .group h3{font-size:1.4rem;margin-bottom:6px}
-.group>p{margin:0 0 18px;color:var(--muted);max-width:62ch}
+.group>p{margin:0 0 18px;color:var(--muted);max-width:none}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
 .gal figure.shot{aspect-ratio:auto;display:flex;flex-direction:column}
 .gal figure.shot img{height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--mask-deep)}
@@ -108,7 +108,7 @@ dialog::backdrop{background:rgba(5,20,15,.85)}
 dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto;background:#fff}
 dialog p{margin:12px 0 0;color:var(--muted)}
 dialog button{float:right;margin-bottom:10px;background:none;color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:6px 14px;font:inherit;cursor:pointer}
-.note{background:var(--mask);border-left:3px solid var(--gold);padding:16px 20px;border-radius:0 6px 6px 0;color:var(--muted);max-width:70ch}
+.note{background:var(--mask);border-left:3px solid var(--gold);padding:16px 20px;border-radius:0 6px 6px 0;color:var(--muted);max-width:none}
 
 /* skills + contact */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
