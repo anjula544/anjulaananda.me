@@ -287,7 +287,12 @@ const iot = [
   },
   {
     title:"nRF52832 asset-tracking device",
-    img:"assets/nrf52832.jpg", hint:"Add: photo of the nRF52832 tracker",
+    img:"assets/nrf_1.jpeg", hint:"nRF52832 asset-tracking device",
+    gallery:[
+      {img:"assets/nrf_1.jpeg", caption:"nRF52832 tracker — view 1"},
+      {img:"assets/nrf_2.jpeg", caption:"nRF52832 tracker — view 2"},
+      {img:"assets/nrf_2_2.jpeg", caption:"nRF52832 tracker — detail view"}
+    ],
     text:"An nRF52832-based tracking device for Flumena GmbH.",
     parts:[
       {h:"PCB design", t:"Schematic, layout and hardware validation in EasyEDA."},
@@ -312,13 +317,7 @@ const academic = [
     points:["Firmware, PCB design, sensor integration, actuator control","PID control and Kalman filtering","Flutter app with Firebase, and a Random Forest model that predicts disease stage from tremor patterns"],
     tags:["PID","Kalman filter","Flutter","Machine learning"]
   },
-  {
-    title:"RTL design for a second-order differential equation",
-    img:"assets/rtl.jpg", hint:"Add: datapath diagram or waveform screenshot",
-    text:"A semester project (Jan 2024): an RTL datapath and controller built from a control/data-flow model.",
-    points:["Resource allocation and scheduling optimised under latency constraints"],
-    tags:["RTL","FPGA","Scheduling"]
-  }
+
 ];
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -330,7 +329,7 @@ const rf = [
   {t:"Main connecting flex board", d:"Layer 2 carries the main signals. The stackup and impedance targets for the flex area are shown with the layout.", i:[["fpu-mbu-layout",L],["fpu-mbu-3d",R],["stackup-18layer",S],["impedance-fpu-mbu",Z]]},
   {t:"Ethernet flex boards", d:"Rear (ETH_R) and front (ETH_Front) Ethernet flex boards.", i:[["eth-r-layout",L],["eth-r-3d",R],["eth-front-layout",L],["eth-front-3d",R]]},
   {t:"HDMI flex board", d:"HDMI flex board with the stackup and impedance targets used for the Ethernet and HDMI flex boards.", i:[["hdmi-layout",L],["hdmi-3d",R],["stackup-21layer",S],["impedance-eth-hdmi",Z]]},
-  {t:"Test adapter boards", d:"Adapter boards designed for board bring-up, interface testing and debugging.", i:[["ta-eth-layout","Adapter layout 1"],["ta-eth-3d","Adapter 3D model 1"],["ta-usb-layout","Adapter layout 2"],["ta-usb-3d","Adapter 3D model 2"],["ta-fpu-layout","Adapter layout 3"],["ta-fpu-3d","Adapter 3D model 3"],["ta-hdmi-layout","Adapter layout 4"],["ta-hdmi-3d","Adapter 3D model 4"],["TST_1.jpeg","Test adapter 1","assets/TST_1.jpeg"],["TST_2.jpeg","Test adapter 2","assets/TST_2.jpeg"],["TST_4.jpeg","Test adapter 4","assets/TST_4.jpeg"]]}
+  {t:"Test adapter boards", d:"Adapter boards designed for board bring-up, interface testing and debugging.", i:[["ta-eth-layout","Adapter layout 1"],["ta-eth-3d","Adapter 3D model 1"],["ta-usb-layout","Adapter layout 2"],["ta-usb-3d","Adapter 3D model 2"],["ta-fpu-3d","Adapter 3D model 3"],["ta-hdmi-layout","Adapter layout 4"],["ta-hdmi-3d","Adapter 3D model 4"],["TST_1.jpeg","Test adapter 1","assets/TST_1.jpeg"],["TST_2.jpeg","Test adapter 1_2","assets/TST_2.jpeg"],["TST_4.jpeg","Test adapter 4","assets/TST_4.jpeg"]]}
 ];
 document.getElementById("rf").innerHTML = rf.map(g=>`<div class="group"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><div class="gal">${g.i.map(([f,c,src])=>{const image=src||`assets/rf-${f}.png`;return `<button type="button" data-src="${esc(image)}" data-cap="${esc(g.t)}: ${esc(c)}"><img src="${esc(image)}" alt="${esc(g.t)}: ${esc(c)}" loading="lazy"><span>${esc(c)}</span></button>`}).join("")}</div></div>`).join("");
 
