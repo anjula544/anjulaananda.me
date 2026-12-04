@@ -216,16 +216,16 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
 const hardware = [
   {
     title:"10-layer carrier board for an Intel SoM",
-    img:"assets/carrier-10layer.jpg", hint:"Add: 3D render or cropped layout of the 10-layer carrier board",
+    img:"assets/COmm_3D.jpeg", hint:"10-layer carrier board 3D render",
     text:"A carrier board that hosts an Intel System-on-Module and connects the SDR main boards to the front-panel interfaces through eight rigid-flex PCBs.",
     points:["Gigabit Ethernet, HDMI, LVDS display and audio, USB 3.0","M.2 Key M and Key E connectors, GPIO extender, NFC and UWB modules","Power management and a housekeeping microcontroller","Stackup definition, controlled-impedance routing, differential pairs and length matching"],
-    tags:["Xpedition","High-speed","Controlled impedance"]
+    tags:["Siemens Xpedition","High-speed","Controlled impedance","Multilayer PCB"]
   },
   {
     title:"Multilayer rigid-flex interface boards",
     img:"assets/rf-usb-3d-1.png", hint:"Add: 3D view of a rigid-flex board",
     links:[{t:"See all rigid-flex layouts and 3D renders", u:"#rigidflex"}],
-    text:"Four- and five-layer rigid-flex boards connecting the FPU front-panel interfaces to the Comm Board. The designs covered Ethernet, HDMI, display, control knob, audio and USB interfaces.",
+    text:"Four- and five-layer rigid-flex boards connecting the  front-panel interfaces to the 10-layer carrier Board. The designs covered Ethernet, HDMI, display, control knob, audio and USB interfaces.",
     points:["Used FreeCAD enclosure models to define board outlines, bend regions and mechanical clearances","Optimised irregular shapes and routing around mounting holes and nearby components","Defined rigid and flex stackups to manufacturer specifications"],
     tags:["Rigid-flex","Stackup design","Mechanical fit"]
   },
@@ -245,15 +245,9 @@ const hardware = [
       {h:"Update the 14-layer layout",t:"Add the layer stack and stacked vias, update polygons, add missing vias, route remaining nets, resolve hazards, apply required design rules and run DRC."},
       {h:"Check release outputs",t:"Compare the Gerbers and verify the bill of materials before manufacturing release."}
     ],
-    tags:["Zynq UltraScale+","Design migration","Release"]
+    tags:["Zynq UltraScale+","Design migration","Release","orcad","Cadstar","Altium Designer","Siemens Xpedition","Multilayer PCB","high-speed interfaces","HDI Design"]
   },
-  {
-    title:"Common Board Revision 3: schematic and PCB development",
-    img:"assets/comm-board-rev3.jpg", hint:"Add: Common Board Revision 3 render or layout image",
-    text:"Developed Revision 3 from the existing Common Board design following its migration to Siemens Xpedition, updating the schematic and supporting PCB development.",
-    points:["Redesigned the power architecture with reverse-polarity and hot-swap protection, filtering and current monitoring; updated DC/DC converters for the revised power budget","Added an M.2 connector for Wi-Fi and AI modules, a housekeeping IC, GPIO multiplexing and display routing for a custom display","Added an audio codec while preserving support for existing codecs","Collaborated on PCB layout and worked with Ethernet, SerDes, LVDS, USB 3.0 and PCIe interfaces"],
-    tags:["Xpedition","Power design","M.2","High-speed interfaces"]
-  },
+
   {
     title:"Always-on security board",
     img:"assets/lpc55-security.jpg", hint:"Add: BGA fan-out close-up or block diagram",
@@ -263,7 +257,7 @@ const hardware = [
     ],
     text:"Designed a six-layer AOM security module around the NXP LPC55S69, with a 0.5 mm-pitch BGA and blind vias for dense routing. The board fits between the one of the SDR board Rev. 2 PCB and its heatsink.",
     points:["Developed the schematic and PCB layout within the available mechanical space","Included 12 V power-rail monitoring, low-power mode control and tamper monitoring","Added optical and thermal sensor interfaces"],
-    tags:["LPC55S69","BGA","Security"]
+    tags:["LPC55S69","Fine pitch BGA","Security"]
   },
   {
     title:"VITA 46 adapter boards",
@@ -277,7 +271,13 @@ const hardware = [
 const iot = [
   {
     title:"ESP32-S3 IoT device",
-    img:"assets/esp32s3.jpg", hint:"Add: photo of the ESP32-S3 board",
+    img:"assets/iot_r3.jpeg", hint:"ESP32-S3 IoT device, Revision 3",
+    gallery:[
+      {img:"assets/iot_11.jpeg", caption:"ESP32-S3 IoT device — Revision 1"},
+      {img:"assets/iot_r3.jpeg", caption:"ESP32-S3 IoT device — Revision 3"},
+      {img:"assets/iot_r21.jpeg", caption:"ESP32-S3 IoT device — Revision 2.1"},
+      {img:"assets/iot_r2.jpeg", caption:"ESP32-S3 IoT device — Revision 2"}
+    ],
     text:"An ESP32-S3-based IoT product for Flumena GmbH, designed and brought up end to end.",
     parts:[
       {h:"PCB design", t:"Schematic, layout and hardware validation in EasyEDA."},
@@ -327,12 +327,12 @@ const rf = [
   {t:"USB flex boards", d:"Left and right USB flex boards.", i:[["usb-layout-1",L],["usb-layout-2",L],["usb-3d-1",R],["usb-3d-2",R]]},
   {t:"Audio flex boards", d:"Left and right audio flex boards.", i:[["audio-layout-1",L],["audio-layout-2",L],["audio-3d-1",R],["audio-3d-2",R]]},
   {t:"Knob flex board", d:"A flex board that connects a front-panel knob.", i:[["knob-layout",L],["knob-3d",R]]},
-  {t:"FPU to MBU flex board", d:"Layer 2 carries the main signals. The stackup and impedance targets for the flex area are shown with the layout.", i:[["fpu-mbu-layout",L],["fpu-mbu-3d",R],["stackup-18layer",S],["impedance-fpu-mbu",Z]]},
+  {t:"Main connecting flex board", d:"Layer 2 carries the main signals. The stackup and impedance targets for the flex area are shown with the layout.", i:[["fpu-mbu-layout",L],["fpu-mbu-3d",R],["stackup-18layer",S],["impedance-fpu-mbu",Z]]},
   {t:"Ethernet flex boards", d:"Rear (ETH_R) and front (ETH_Front) Ethernet flex boards.", i:[["eth-r-layout",L],["eth-r-3d",R],["eth-front-layout",L],["eth-front-3d",R]]},
   {t:"HDMI flex board", d:"HDMI flex board with the stackup and impedance targets used for the Ethernet and HDMI flex boards.", i:[["hdmi-layout",L],["hdmi-3d",R],["stackup-21layer",S],["impedance-eth-hdmi",Z]]},
-  {t:"Test adapter boards", d:"Adapter boards for testing the Ethernet, USB, FPU-to-MBU and HDMI interfaces.", i:[["ta-eth-layout","Ethernet adapter, layout"],["ta-eth-3d","Ethernet adapter, 3D model"],["ta-usb-layout","USB adapter, layout"],["ta-usb-3d","USB adapter, 3D model"],["ta-fpu-layout","FPU-to-MBU adapter, layout"],["ta-fpu-3d","FPU-to-MBU adapter, 3D model"],["ta-hdmi-layout","HDMI adapter, layout"],["ta-hdmi-3d","HDMI adapter, 3D model"]]}
+  {t:"Test adapter boards", d:"Adapter boards designed for board bring-up, interface testing and debugging.", i:[["ta-eth-layout","Adapter layout 1"],["ta-eth-3d","Adapter 3D model 1"],["ta-usb-layout","Adapter layout 2"],["ta-usb-3d","Adapter 3D model 2"],["ta-fpu-layout","Adapter layout 3"],["ta-fpu-3d","Adapter 3D model 3"],["ta-hdmi-layout","Adapter layout 4"],["ta-hdmi-3d","Adapter 3D model 4"],["TST_1.jpeg","Test adapter 1","assets/TST_1.jpeg"],["TST_2.jpeg","Test adapter 2","assets/TST_2.jpeg"],["TST_4.jpeg","Test adapter 4","assets/TST_4.jpeg"]]}
 ];
-document.getElementById("rf").innerHTML = rf.map(g=>`<div class="group"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><div class="gal">${g.i.map(([f,c])=>`<button type="button" data-src="assets/rf-${f}.png" data-cap="${esc(g.t)}: ${esc(c)}"><img src="assets/rf-${f}.png" alt="${esc(g.t)}: ${esc(c)}" loading="lazy"><span>${esc(c)}</span></button>`).join("")}</div></div>`).join("");
+document.getElementById("rf").innerHTML = rf.map(g=>`<div class="group"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><div class="gal">${g.i.map(([f,c,src])=>{const image=src||`assets/rf-${f}.png`;return `<button type="button" data-src="${esc(image)}" data-cap="${esc(g.t)}: ${esc(c)}"><img src="${esc(image)}" alt="${esc(g.t)}: ${esc(c)}" loading="lazy"><span>${esc(c)}</span></button>`}).join("")}</div></div>`).join("");
 
 const lb=document.getElementById("lb");
 document.getElementById("rf").addEventListener("click",e=>{
