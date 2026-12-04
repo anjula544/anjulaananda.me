@@ -163,7 +163,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
 <section id="hardware">
   <div class="wrap">
     <h2>Hardware designs</h2>
-    <p class="lead">Hardware design and development for Thakshana Technologies’ software-defined radio (SDR) programme, spanning board migration, new hardware revisions, high-speed interfaces and rigid-flex PCBs.</p>
+    <p class="lead">Hardware design and development for software-defined radio (SDR) programme, spanning board migration, new hardware revisions, high-speed interfaces and rigid-flex PCBs.</p>
     <p class="note" style="margin-bottom:24px">Images in this section are representative: stackup diagrams, cropped routing studies and 3D renders with no identifying details. The real product boards are not shown.</p>
     <div id="hw"></div>
   </div>
@@ -225,10 +225,15 @@ const iot = [
       {img:"assets/iot_r21.jpeg", caption:"ESP32-S3 IoT device — Revision 2.1"},
       {img:"assets/iot_r2.jpeg", caption:"ESP32-S3 IoT device — Revision 2"}
     ],
-    text:"An ESP32-S3-based IoT product  designed and brought up end to end.",
-    parts:[
-      {h:"PCB design", t:"Schematic, layout and hardware validation in EasyEDA."},
-      {h:"Firmware", t:"ESP-IDF with FreeRTOS: bug fixing, feature integration, real-time optimisation, and Wi-Fi, BLE, SPI, I2C and UART work."}
+    text:"End-to-end hardware and firmware development across multiple revisions of an ESP32-S3 IoT device.",
+    points:[
+      "Designed the hardware, developed the schematic and laid out the PCB using EasyEDA",
+      "Developed ESP32-S3 firmware with ESP-IDF and implemented task management with FreeRTOS",
+      "Integrated peripherals over SPI, I²C and UART",
+      "Implemented Wi-Fi, ESP-NOW and MQTT communication",
+      "Added OTA updates, NFC, ADS1115 integration and RGB LED strip control",
+      "Integrated hardware and firmware, debugged issues and validated the hardware",
+      "Developed firmware features, fixed bugs and optimized performance"
     ],
     tags:["ESP32-S3","EasyEDA","ESP-IDF","FreeRTOS"]
   },
@@ -240,10 +245,12 @@ const iot = [
       {img:"assets/nrf_2.jpeg", caption:"nRF52832 tracker — view 2"},
       {img:"assets/nrf_2_2.jpeg", caption:"nRF52832 tracker — detail view"}
     ],
-    text:"An nRF52832-based tracking device for a foreign client.",
-    parts:[
-      {h:"PCB design", t:"Schematic, layout and hardware validation in EasyEDA."},
-      {h:"Firmware", t:"Nordic nRF SDK with Zephyr RTOS: protocol implementation, BLE connectivity and feature integration."}
+    text:"Hardware and embedded firmware development for an nRF52832-based asset-tracking device.",
+    points:[
+      "Designed the hardware, developed the schematic and laid out the PCB using EasyEDA",
+      "Developed embedded firmware for the nRF52832 using the Nordic nRF SDK and Zephyr RTOS, including Bluetooth Low Energy connectivity",
+      "Integrated hardware and firmware, implemented features and optimized the firmware",
+      "Debugged and troubleshot firmware; validated and tested the hardware"
     ],
     tags:["nRF52832","Zephyr","BLE","EasyEDA"]
   }
