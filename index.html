@@ -60,6 +60,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 section>.wrap>h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:10px}
 .lead{color:var(--muted);max-width:60ch;margin:0 0 40px}
 .proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;padding:34px 0;border-top:1px solid var(--line)}
+.proj.no-image>div{grid-column:1/-1}
 .proj:first-of-type{border-top:0}
 .proj h3{font-size:1.5rem;margin-bottom:10px}
 .proj p{margin:0 0 12px}
@@ -171,7 +172,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
 <section id="iot">
   <div class="wrap">
     <h2>IoT products</h2>
-    <p class="lead">Two products I worked on for Flumena GmbH, each covering the PCB and the firmware.</p>
+    <p class="lead">Two products I worked on for foreign client, each covering the PCB and the firmware.</p>
     <div id="iotlist"></div>
   </div>
 </section>
@@ -278,7 +279,7 @@ const iot = [
       {img:"assets/iot_r21.jpeg", caption:"ESP32-S3 IoT device — Revision 2.1"},
       {img:"assets/iot_r2.jpeg", caption:"ESP32-S3 IoT device — Revision 2"}
     ],
-    text:"An ESP32-S3-based IoT product for Flumena GmbH, designed and brought up end to end.",
+    text:"An ESP32-S3-based IoT product  designed and brought up end to end.",
     parts:[
       {h:"PCB design", t:"Schematic, layout and hardware validation in EasyEDA."},
       {h:"Firmware", t:"ESP-IDF with FreeRTOS: bug fixing, feature integration, real-time optimisation, and Wi-Fi, BLE, SPI, I2C and UART work."}
@@ -293,7 +294,7 @@ const iot = [
       {img:"assets/nrf_2.jpeg", caption:"nRF52832 tracker — view 2"},
       {img:"assets/nrf_2_2.jpeg", caption:"nRF52832 tracker — detail view"}
     ],
-    text:"An nRF52832-based tracking device for Flumena GmbH.",
+    text:"An nRF52832-based tracking device for a foreign client.",
     parts:[
       {h:"PCB design", t:"Schematic, layout and hardware validation in EasyEDA."},
       {h:"Firmware", t:"Nordic nRF SDK with Zephyr RTOS: protocol implementation, BLE connectivity and feature integration."}
@@ -305,6 +306,7 @@ const iot = [
 const academic = [
   {
     title:"RFID-based 3D localisation and smart warehouse tracking",
+    noImage:true,
     img:"assets/rfid-final-year.jpg", hint:"Add: system diagram or SAR heatmap",
     text:"Final-year project offered by Zone24x7 (Nov 2024 – Aug 2025). A system for real-time pallet localisation and 3D tag tracking in warehouses.",
     points:["Hyperbolic and SAR-based algorithms in Python for 2D/3D tag-position estimation","CUDA GPU parallelisation to cut heatmap-generation time","Inverse-SAR for robot trajectories, with IMU positioning and Kalman filtering"],
@@ -312,6 +314,7 @@ const academic = [
   },
   {
     title:"Dynamic positioning spoon for Parkinson’s patients",
+    noImage:true,
     img:"assets/spoon.jpg", hint:"Add: photo of the spoon prototype",
     text:"A three-degree-of-freedom self-stabilising spoon prototype that helps compensate for hand tremors (Nov 2023 – Jul 2024).",
     points:["Firmware, PCB design, sensor integration, actuator control","PID control and Kalman filtering","Flutter app with Firebase, and a Random Forest model that predicts disease stage from tremor patterns"],
@@ -352,8 +355,8 @@ function project(p){
   const gallery = p.gallery ? `<div class="gal">${p.gallery.map(x=>`<figure class="shot"><img src="${esc(x.img)}" alt="${esc(x.caption)}" loading="lazy"><figcaption>${esc(x.caption)}</figcaption></figure>`).join("")}</div>` : "";
   const workflow = p.workflow ? `<div class="workflow"><h4>Migration workflow</h4><ol>${p.workflow.map(x=>`<li><b>${esc(x.h)}</b><p>${esc(x.t)}</p></li>`).join("")}</ol></div>` : "";
   const links = (p.links||[]).map(l=>`<a href="${esc(l.u)}">${esc(l.t)}</a>`).join(" · ");
-  return `<article class="proj">
-    ${gallery || `<figure class="shot" data-hint="${esc(p.hint)}"><img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy"></figure>`}
+  return `<article class="proj${p.noImage ? " no-image" : ""}">
+    ${p.noImage ? "" : gallery || `<figure class="shot" data-hint="${esc(p.hint)}"><img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy"></figure>`}
     <div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.text)}</p>${pts}${parts}
