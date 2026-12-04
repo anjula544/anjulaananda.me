@@ -61,6 +61,9 @@ section>.wrap>h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:10px}
 .lead{color:var(--muted);max-width:60ch;margin:0 0 40px}
 .proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;padding:34px 0;border-top:1px solid var(--line)}
 .proj.no-image>div{grid-column:1/-1}
+.proj.workflow-project{grid-template-columns:minmax(0,1fr)}
+.proj.workflow-project>.gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proj.workflow-project>.gal figure.shot{aspect-ratio:16/10}
 .proj:first-of-type{border-top:0}
 .proj h3{font-size:1.5rem;margin-bottom:10px}
 .proj p{margin:0 0 12px}
@@ -247,7 +250,7 @@ const iot = [
     ],
     text:"Hardware and embedded firmware development for an nRF52832-based asset-tracking device.",
     points:[
-      "Designed the hardware, developed the schematic and laid out the PCB using EasyEDA",
+      "Designed the hardware, developed the schematic and laid out the PCB using Altium and EasyEDA",
       "Developed embedded firmware for the nRF52832 using the Nordic nRF SDK and Zephyr RTOS, including Bluetooth Low Energy connectivity",
       "Integrated hardware and firmware, implemented features and optimized the firmware",
       "Debugged and troubleshot firmware; validated and tested the hardware"
@@ -269,7 +272,7 @@ const hardware = [
     links:[{t:"See all rigid-flex layouts and 3D renders", u:"#rigidflex"}],
     text:"Four- and five-layer rigid-flex boards connecting the  front-panel interfaces to the 10-layer carrier Board. The designs covered Ethernet, HDMI, display, control knob, audio and USB interfaces.",
     points:["Used FreeCAD enclosure models to define board outlines, bend regions and mechanical clearances","Optimised irregular shapes and routing around mounting holes and nearby components","Defined rigid and flex stackups to manufacturer specifications"],
-    tags:["Rigid-flex","Stackup design","Mechanical fit"]
+    tags:["Rigid-flex","Stackup design","Mechanical fit","Siemens Xpedition"]
   },
   {
     title:"14-layer SDR board: maintenance and migration",
@@ -299,11 +302,14 @@ const hardware = [
     ],
     text:"Designed a six-layer AOM security module around the NXP LPC55S69, with a 0.5 mm-pitch BGA and blind vias for dense routing. The board fits between the one of the SDR board Rev. 2 PCB and its heatsink.",
     points:["Developed the schematic and PCB layout within the available mechanical space","Included 12 V power-rail monitoring, low-power mode control and tamper monitoring","Added optical and thermal sensor interfaces"],
-    tags:["LPC55S69","Fine pitch BGA","Security"]
+    tags:["Altium Designer","LPC55S69","Fine pitch BGA","Security"]
   },
   {
     title:"VITA 46 adapter boards",
-    img:"assets/vita46-adapter.jpg", hint:"Add: photo or render of a VITA 46 adapter board",
+    img:"assets/TST_3.jpeg", hint:"VITA 46 adapter board",
+    gallery:[
+      {img:"assets/TST_3.jpeg", caption:"VITA 46 adapter board"}
+    ],
     text:"Adapter boards with VITA 46 connectors that make it easier to test and debug the SDR main boards.",
     points:["Breakout for bring-up and debugging"],
     tags:["VITA 46","Test fixtures","Debug"]
@@ -364,7 +370,7 @@ function project(p){
   const gallery = p.gallery ? `<div class="gal">${p.gallery.map(x=>`<figure class="shot"><img src="${esc(x.img)}" alt="${esc(x.caption)}" loading="lazy"><figcaption>${esc(x.caption)}</figcaption></figure>`).join("")}</div>` : "";
   const workflow = p.workflow ? `<div class="workflow"><h4>Migration workflow</h4><ol>${p.workflow.map(x=>`<li><b>${esc(x.h)}</b><p>${esc(x.t)}</p></li>`).join("")}</ol></div>` : "";
   const links = (p.links||[]).map(l=>`<a href="${esc(l.u)}">${esc(l.t)}</a>`).join(" · ");
-  return `<article class="proj${p.noImage ? " no-image" : ""}">
+  return `<article class="proj${p.noImage ? " no-image" : ""}${p.workflow ? " workflow-project" : ""}">
     ${p.noImage ? "" : gallery || `<figure class="shot" data-hint="${esc(p.hint)}"><img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy"></figure>`}
     <div>
       <h3>${esc(p.title)}</h3>
