@@ -63,7 +63,6 @@ section>.wrap>h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:10px}
 .proj.no-image>div{grid-column:1/-1}
 .proj.workflow-project{grid-template-columns:minmax(0,1fr)}
 .proj.workflow-project>.gal{grid-template-columns:repeat(2,minmax(0,1fr))}
-.proj.workflow-project>.gal figure.shot{aspect-ratio:16/10}
 .proj:first-of-type{border-top:0}
 .proj h3{font-size:1.5rem;margin-bottom:10px}
 .proj p{margin:0 0 12px}
@@ -86,6 +85,7 @@ section>.wrap>h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:10px}
 /* image slots */
 figure.shot{margin:0;aspect-ratio:4/3;background:var(--mask);border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative}
 figure.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figure.shot img{object-fit:contain;background:var(--mask-deep)}
 figure.shot.empty{border-style:dashed}
 figure.shot.empty img{display:none}
 figure.shot.empty::after{content:attr(data-hint);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:.9rem}
@@ -95,6 +95,9 @@ figure.shot.empty::after{content:attr(data-hint);position:absolute;inset:0;displ
 .group h3{font-size:1.4rem;margin-bottom:6px}
 .group>p{margin:0 0 18px;color:var(--muted);max-width:62ch}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.gal figure.shot{aspect-ratio:auto;display:flex;flex-direction:column}
+.gal figure.shot img{height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--mask-deep)}
+.gal figure.shot figcaption{padding:8px 12px;color:var(--muted);font-size:.85rem;line-height:1.4;border-top:1px solid var(--line)}
 .gal button{all:unset;cursor:zoom-in;display:block;background:var(--mask);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .gal button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .gal button:hover{border-color:var(--gold)}
@@ -135,6 +138,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
       <li><a href="#hardware">Hardware</a></li>
       <li><a href="#rigidflex">Rigid-flex</a></li>
       <li><a href="#academic">Academic</a></li>
+      <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -142,10 +146,10 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
   <header class="hero">
     <div>
       <h1>Embedded systems engineer</h1>
-      <p>I’m a hardware design and embedded systems engineer in Sri Lanka. I design high-speed boards in Siemens Xpedition , Altium Designer and kicad, and write the ESP-IDF, FreeRTOS and Zephyr firmware that brings them up. Open to international and remote work.</p>
+      <p>I’m an embedded systems engineer in Sri Lanka working across hardware design and firmware. I design high-speed PCBs using Siemens Xpedition, Altium Designer and KiCad, and develop firmware with ESP-IDF, FreeRTOS and Zephyr. Open to international and remote opportunities.</p>
       <div class="btns">
         <a class="btn main" href="#iot">See my IoT work</a>
-        <a class="btn alt" href="assets/Anjula_Ananda_CV.pdf">Download CV</a>
+        <a class="btn alt" href="assets/Anjula_Ananda_Cv.pdf">Download CV</a>
       </div>
     </div>
     <figure class="stack" aria-label="Illustrative 10-layer stackup">
@@ -158,7 +162,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
 <section id="iot">
   <div class="wrap">
     <h2>IoT products</h2>
-    <p class="lead">Two products I worked on for foreign client, each covering the PCB and the firmware.</p>
+    <p class="lead">Two IoT products I worked on for an international client, covering both hardware design and firmware development.</p>
     <div id="iotlist"></div>
   </div>
 </section>
@@ -166,8 +170,8 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
 <section id="hardware">
   <div class="wrap">
     <h2>Hardware designs</h2>
-    <p class="lead">Hardware design and development for software-defined radio (SDR) programme, spanning board migration, new hardware revisions, high-speed interfaces and rigid-flex PCBs.</p>
-    <p class="note" style="margin-bottom:24px">Images in this section are representative: stackup diagrams, cropped routing studies and 3D renders with no identifying details. The real product boards are not shown.</p>
+    <p class="lead">Hardware design and development for Thakshana Technologies’ software-defined radio (SDR) programme, spanning board migration, new hardware revisions, high-speed interfaces and rigid-flex PCBs.</p>
+    <p class="note" style="margin-bottom:24px">Selected board renders, stackups, routing studies and test-adapter views are shown.</p>
     <div id="hw"></div>
   </div>
 </section>
@@ -194,7 +198,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
     <div class="skills" style="margin-top:28px">
       <div><h3>PCB design</h3><p>Schematic capture, multilayer and rigid-flex layout, stackup design, controlled impedance, differential pairs, length matching, BGA fan-out (0.5 mm pitch), BOM review, manufacturing files.</p></div>
       <div><h3>High-speed interfaces</h3><p>DDR4, PCIe, Gigabit Ethernet, USB 3.0, LVDS, HDMI.</p></div>
-      <div><h3>EDA tools</h3><p>Siemens Xpedition, Altium Designer, KiCad, EasyEDA, Cadence Allegro (design migration).</p></div>
+      <div><h3>EDA tools</h3><p>Siemens Xpedition, Altium Designer, KiCad, EasyEDA, OrCAD and Cadstar.</p></div>
       <div><h3>Embedded</h3><p>ESP-IDF, FreeRTOS, Nordic SDK, Zephyr, ESP32, nRF52, ATmega328P. SPI, I2C, UART, BLE, Wi-Fi, Modbus. C, Python, MATLAB, Lua.</p></div>
     </div>
   </div>
@@ -205,7 +209,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
     <h2>Contact</h2>
     <p class="lead">Available for hardware design and embedded roles, including remote.</p>
     <p><a href="mailto:anjula2001ananda@gmail.com">anjula2001ananda@gmail.com</a></p>
-    <p>+94 76 740 9724 · <a href="https://github.com/YOUR-USERNAME">GitHub</a> · <a href="https://www.linkedin.com/in/YOUR-PROFILE">LinkedIn</a></p>
+    <p>+94 76 740 9724 · <a href="https://github.com/anjula544/">GitHub</a> · <a href="https://www.linkedin.com/in/anjula-ananda-desilva/">LinkedIn</a></p>
   </div>
 </section>
 
@@ -221,7 +225,6 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
 const iot = [
   {
     title:"ESP32-S3 IoT device",
-    img:"assets/iot_r3.jpeg", hint:"ESP32-S3 IoT device, Revision 3",
     gallery:[
       {img:"assets/iot_11.jpeg", caption:"ESP32-S3 IoT device — Revision 1"},
       {img:"assets/iot_r3.jpeg", caption:"ESP32-S3 IoT device — Revision 3"},
@@ -236,13 +239,12 @@ const iot = [
       "Implemented Wi-Fi, ESP-NOW and MQTT communication",
       "Added OTA updates, NFC, ADS1115 integration and RGB LED strip control",
       "Integrated hardware and firmware, debugged issues and validated the hardware",
-      "Developed firmware features, fixed bugs and optimized performance"
+      "Developed firmware features, fixed bugs and optimised performance"
     ],
     tags:["ESP32-S3","EasyEDA","ESP-IDF","FreeRTOS"]
   },
   {
     title:"nRF52832 asset-tracking device",
-    img:"assets/nrf_1.jpeg", hint:"nRF52832 asset-tracking device",
     gallery:[
       {img:"assets/nrf_1.jpeg", caption:"nRF52832 tracker — view 1"},
       {img:"assets/nrf_2.jpeg", caption:"nRF52832 tracker — view 2"},
@@ -252,7 +254,7 @@ const iot = [
     points:[
       "Designed the hardware, developed the schematic and laid out the PCB using Altium and EasyEDA",
       "Developed embedded firmware for the nRF52832 using the Nordic nRF SDK and Zephyr RTOS, including Bluetooth Low Energy connectivity",
-      "Integrated hardware and firmware, implemented features and optimized the firmware",
+      "Integrated hardware and firmware, implemented features and optimised the firmware",
       "Debugged and troubleshot firmware; validated and tested the hardware"
     ],
     tags:["nRF52832","Zephyr","BLE","EasyEDA"]
@@ -270,18 +272,17 @@ const hardware = [
     title:"Multilayer rigid-flex interface boards",
     img:"assets/rf-usb-3d-1.png", hint:"Add: 3D view of a rigid-flex board",
     links:[{t:"See all rigid-flex layouts and 3D renders", u:"#rigidflex"}],
-    text:"Four- and five-layer rigid-flex boards connecting the  front-panel interfaces to the 10-layer carrier Board. The designs covered Ethernet, HDMI, display, control knob, audio and USB interfaces.",
+    text:"Four- and five-layer rigid-flex boards connecting the front-panel interfaces to the 10-layer carrier board. The designs covered Ethernet, HDMI, display, control knob, audio and USB interfaces.",
     points:["Used FreeCAD enclosure models to define board outlines, bend regions and mechanical clearances","Optimised irregular shapes and routing around mounting holes and nearby components","Defined rigid and flex stackups to manufacturer specifications"],
     tags:["Rigid-flex","Stackup design","Mechanical fit","Siemens Xpedition"]
   },
   {
     title:"14-layer SDR board: maintenance and migration",
-    img:"assets/stackup_14.png", hint:"14-layer board stackup",
     gallery:[
       {img:"assets/stackup_14.png", caption:"14-layer stackup"},
       {img:"assets/DDR_routing.png", caption:"DDR routing"}
     ],
-    text:"Migrated the one SDR board from OrCAD and Cadstar through Altium Designer into Siemens Xpedition, then maintained the design and developed Revision 3 around the Zynq UltraScale+ MPSoC.",
+    text:"Migrated the MSDR Control Board from OrCAD and Cadstar through Altium Designer into Siemens Xpedition, then maintained the design and developed Revision 3 around the Zynq UltraScale+ MPSoC.",
     points:["Rebuilt component libraries and migration constraints; recreated stackup, routing rules and design constraints","Compared the migrated PCB against the original Gerbers and synchronized schematic and layout","Updated the clock architecture with an LMK clock distributor and added sine-wave and LVCMOS FPGA clock inputs","Replaced the Ethernet PHY with LAN8840 for PTP and SyncE, updated VITA connector assignments and added a PNT interface","Worked on dense 900-pin BGA routing across DDR4, Ethernet and USB; supported FPGA UART and clock pin assignments in AMD Vivado"],
     workflow:[
       {h:"Port the design",t:"Transfer the OrCAD schematic and Cadstar PCB layout through Altium Designer into Xpedition, using a common central library."},
@@ -290,23 +291,21 @@ const hardware = [
       {h:"Update the 14-layer layout",t:"Add the layer stack and stacked vias, update polygons, add missing vias, route remaining nets, resolve hazards, apply required design rules and run DRC."},
       {h:"Check release outputs",t:"Compare the Gerbers and verify the bill of materials before manufacturing release."}
     ],
-    tags:["Zynq UltraScale+","Design migration","Release","orcad","Cadstar","Altium Designer","Siemens Xpedition","Multilayer PCB","high-speed interfaces","HDI Design"]
+    tags:["Zynq UltraScale+","OrCAD/Cadstar migration","Siemens Xpedition","DDR4, Ethernet and USB","High-density PCB"]
   },
 
   {
     title:"Always-on security board",
-    img:"assets/lpc55-security.jpg", hint:"Add: BGA fan-out close-up or block diagram",
     gallery:[
       {img:"assets/AOM_Front.png", caption:"Always-on security board — front view"},
       {img:"assets/AOM_side.png", caption:"Always-on security board — side view"}
     ],
-    text:"Designed a six-layer AOM security module around the NXP LPC55S69, with a 0.5 mm-pitch BGA and blind vias for dense routing. The board fits between the one of the SDR board Rev. 2 PCB and its heatsink.",
+    text:"Designed a six-layer AOM security module around the NXP LPC55S69, with a 0.5 mm-pitch BGA and blind vias for dense routing. The board fits between the Crypto Rev. 2 PCB and its heatsink.",
     points:["Developed the schematic and PCB layout within the available mechanical space","Included 12 V power-rail monitoring, low-power mode control and tamper monitoring","Added optical and thermal sensor interfaces"],
     tags:["Altium Designer","LPC55S69","Fine pitch BGA","Security"]
   },
   {
     title:"VITA 46 adapter boards",
-    img:"assets/TST_3.jpeg", hint:"VITA 46 adapter board",
     gallery:[
       {img:"assets/TST_3.jpeg", caption:"VITA 46 adapter board"}
     ],
@@ -322,7 +321,6 @@ const academic = [
   {
     title:"RFID-based 3D localisation and smart warehouse tracking",
     noImage:true,
-    img:"assets/rfid-final-year.jpg", hint:"Add: system diagram or SAR heatmap",
     text:"Final-year project offered by Zone24x7 (Nov 2024 – Aug 2025). A system for real-time pallet localisation and 3D tag tracking in warehouses.",
     points:["Hyperbolic and SAR-based algorithms in Python for 2D/3D tag-position estimation","CUDA GPU parallelisation to cut heatmap-generation time","Inverse-SAR for robot trajectories, with IMU positioning and Kalman filtering"],
     tags:["Python","CUDA","SAR","Kalman filter"]
@@ -330,7 +328,6 @@ const academic = [
   {
     title:"Dynamic positioning spoon for Parkinson’s patients",
     noImage:true,
-    img:"assets/spoon.jpg", hint:"Add: photo of the spoon prototype",
     text:"A three-degree-of-freedom self-stabilising spoon prototype that helps compensate for hand tremors (Nov 2023 – Jul 2024).",
     points:["Firmware, PCB design, sensor integration, actuator control","PID control and Kalman filtering","Flutter app with Firebase, and a Random Forest model that predicts disease stage from tremor patterns"],
     tags:["PID","Kalman filter","Flutter","Machine learning"]
@@ -347,7 +344,7 @@ const rf = [
   {t:"Main connecting flex board", d:"Layer 2 carries the main signals. The stackup and impedance targets for the flex area are shown with the layout.", i:[["fpu-mbu-layout",L],["fpu-mbu-3d",R],["stackup-18layer",S],["impedance-fpu-mbu",Z]]},
   {t:"Ethernet flex boards", d:"Rear (ETH_R) and front (ETH_Front) Ethernet flex boards.", i:[["eth-r-layout",L],["eth-r-3d",R],["eth-front-layout",L],["eth-front-3d",R]]},
   {t:"HDMI flex board", d:"HDMI flex board with the stackup and impedance targets used for the Ethernet and HDMI flex boards.", i:[["hdmi-layout",L],["hdmi-3d",R],["stackup-21layer",S],["impedance-eth-hdmi",Z]]},
-  {t:"Test adapter boards", d:"Adapter boards designed for board bring-up, interface testing and debugging.", i:[["ta-eth-layout","Adapter layout 1"],["ta-eth-3d","Adapter 3D model 1"],["ta-usb-layout","Adapter layout 2"],["ta-usb-3d","Adapter 3D model 2"],["ta-fpu-3d","Adapter 3D model 3"],["ta-hdmi-layout","Adapter layout 4"],["ta-hdmi-3d","Adapter 3D model 4"],["TST_1.jpeg","Test adapter 1","assets/TST_1.jpeg"],["TST_2.jpeg","Test adapter 1_2","assets/TST_2.jpeg"],["TST_4.jpeg","Test adapter 4","assets/TST_4.jpeg"]]}
+  {t:"Test adapter boards", d:"Adapter boards designed for board bring-up, interface testing and debugging.", i:[["ta-eth-layout","Adapter layout 1"],["ta-eth-3d","Adapter 3D model 1"],["ta-usb-layout","Adapter layout 2"],["ta-usb-3d","Adapter 3D model 2"],["ta-fpu-3d","Adapter 3D model 3"],["ta-hdmi-layout","Adapter layout 4"],["ta-hdmi-3d","Adapter 3D model 4"],["TST_1.jpeg","Test adapter 1","assets/TST_1.jpeg"],["TST_2.jpeg","Test adapter 2","assets/TST_2.jpeg"],["TST_4.jpeg","Test adapter 4","assets/TST_4.jpeg"]]}
 ];
 document.getElementById("rf").innerHTML = rf.map(g=>`<div class="group"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><div class="gal">${g.i.map(([f,c,src])=>{const image=src||`assets/rf-${f}.png`;return `<button type="button" data-src="${esc(image)}" data-cap="${esc(g.t)}: ${esc(c)}"><img src="${esc(image)}" alt="${esc(g.t)}: ${esc(c)}" loading="lazy"><span>${esc(c)}</span></button>`}).join("")}</div></div>`).join("");
 
