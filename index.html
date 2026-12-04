@@ -34,9 +34,9 @@ nav a{color:var(--silk);text-decoration:none;font-size:.95rem}
 nav a:hover{color:var(--gold)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:56px 0 80px}
+.hero{display:block;padding:56px 0 80px}
 .hero h1{font-size:clamp(2.4rem,5.4vw,4rem);font-weight:700;letter-spacing:-.02em}
-.hero p{color:var(--muted);max-width:52ch;margin:22px 0 28px}
+.hero p{color:var(--muted);max-width:none;margin:22px 0 28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-block;padding:11px 20px;border-radius:4px;text-decoration:none;font-weight:500;border:1px solid var(--gold)}
 .btn.main{background:var(--gold);color:var(--mask-deep)}
@@ -44,7 +44,7 @@ nav a:hover{color:var(--gold)}
 .btn:hover{filter:brightness(1.1)}
 
 /* stackup */
-.stack{background:var(--mask);border:1px solid var(--line);border-radius:6px;padding:22px}
+.stack{max-width:680px;margin:44px auto 0;background:var(--mask);border:1px solid var(--line);border-radius:6px;padding:22px}
 .stack ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .stack li{display:flex;align-items:center;gap:12px;font-size:.8rem;color:var(--muted)}
 .stack li span.n{width:34px;text-align:right}
@@ -150,17 +150,14 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px sol
 
   <header class="hero">
     <div>
-      <h1>Embedded systems engineer</h1>
+      <h1>Embedded Systems Engineer</h1>
       <p>I’m an embedded systems engineer in Sri Lanka working across hardware design and firmware. I design high-speed PCBs using Siemens Xpedition, Altium Designer and KiCad, and develop firmware with ESP-IDF, FreeRTOS and Zephyr. Open to international and remote opportunities.</p>
       <div class="btns">
         <a class="btn main" href="#iot">See my IoT work</a>
         <a class="btn alt" href="assets/Anjula_Ananda_Cv.pdf">Download CV</a>
       </div>
     </div>
-    <figure class="stack" aria-label="Illustrative 10-layer stackup">
-      <ol id="stackup"></ol>
-      <figcaption>Illustrative 10-layer stackup: gold is signal, copper is plane.</figcaption>
-    </figure>
+
   </header>
 </div>
 
